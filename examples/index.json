@@ -1,0 +1,34 @@
+[
+  {
+    "method": "base",
+    "seed": 41,
+    "suite": "pullback",
+    "id": "pullback_test_007",
+    "sample": 1,
+    "batch_seed": 100057
+  },
+  {
+    "method": "sft",
+    "seed": 41,
+    "suite": "adjoint",
+    "id": "adjoint_test_003",
+    "sample": 2,
+    "batch_seed": 100137
+  },
+  {
+    "method": "ppo",
+    "seed": 41,
+    "suite": "pushforward",
+    "id": "pushforward_test_010",
+    "sample": 0,
+    "batch_seed": 100049
+  },
+  {
+    "method": "grpo",
+    "seed": 41,
+    "suite": "lie_derivative",
+    "id": "lie_derivative_test_007",
+    "sample": 3,
+    "batch_seed": 100073
+  }
+]

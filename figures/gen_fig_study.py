@@ -8,7 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter, MaxNLocator
+from matplotlib.ticker import PercentFormatter
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -41,7 +41,11 @@ plt.rcParams.update(
 def finish(fig, name):
     for ext in ("png", "pdf"):
         fig.savefig(
-            HERE / f"{name}.{ext}", dpi=300, bbox_inches="tight", pad_inches=0.14
+            HERE / f"{name}.{ext}",
+            dpi=300,
+            bbox_inches="tight",
+            pad_inches=0.14,
+            metadata={"CreationDate": None} if ext == "pdf" else None,
         )
     plt.close(fig)
 
@@ -146,7 +150,7 @@ def study():
             ax.text(
                 j,
                 max(stats["by_seed"]) + 0.039,
-                f"{100*stats['mean']:.1f}%",
+                f"{100*stats['mean']:.2f}%",
                 ha="center",
                 fontsize=8.5,
             )
@@ -157,6 +161,54 @@ def study():
         ax.set_xticks(range(4), ["Base", "SFT", "PPO", "GRPO"])
         ax.grid(axis="y", color="#DDE4E7", lw=0.6)
     finish(fig, "evaluation")
+    if "extended" in results:
+        budgets()
+
+
+def budgets():
+    rows = read(DATA / "breakdown.csv")
+    points = {
+        (r["method"], int(r["budget"])): r
+        for r in rows
+        if r["subset"] == "all" and r["budget"]
+    }
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), layout="constrained")
+    methods = ["base", "sft", "ppo", "grpo"]
+    for ax, metric, title in zip(
+        axes,
+        ("pass4", "at_limit"),
+        ("Solved within four attempts", "Attempts reaching the token limit"),
+    ):
+        for i, method in enumerate(methods):
+            pair = [float(points[method, limit][metric]) for limit in (160, 384)]
+            ax.plot(pair, [i, i], lw=2, color=COLORS[method], alpha=0.55)
+            for j, value in enumerate(pair):
+                ax.scatter(
+                    value,
+                    i,
+                    s=42,
+                    marker="o" if j else "s",
+                    color=COLORS[method] if j else "white",
+                    edgecolor=COLORS[method],
+                    linewidth=1.5,
+                    zorder=4,
+                )
+        ax.set_title(title, loc="left")
+        ax.set_yticks(range(4), [LABEL[m] for m in methods])
+        ax.set_ylim(3.55, -0.55)
+        ax.set_xlim(-0.035, 1.035)
+        ax.set_xticks(np.arange(0, 1.01, 0.2))
+        ax.xaxis.set_major_formatter(PercentFormatter(1))
+        ax.grid(axis="x", color="#DDE4E7", lw=0.6)
+        for marker, color, label in [
+            ("s", "white", "160 tokens"),
+            ("o", "#32495B", "384 tokens"),
+        ]:
+            ax.scatter(
+                [], [], marker=marker, color=color, edgecolor="#32495B", label=label
+            )
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2)
+    finish(fig, "budgets")
 
 
 if __name__ == "__main__":

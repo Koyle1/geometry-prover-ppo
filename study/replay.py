@@ -15,6 +15,12 @@ def main():
     parser.add_argument("--runs", type=Path, default=Path("runs/study"))
     parser.add_argument("--data", type=Path, default=Path("prepared-study"))
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=20,
+        help="Lean wall time per distinct proof, in seconds",
+    )
     parser.add_argument("--out", type=Path, default=Path("results/replay.json"))
     parser.add_argument("--training", action="store_true")
     parser.add_argument(
@@ -57,7 +63,9 @@ def main():
     ]
     pairs = sorted({(r["id"], r["proof"]) for _, r in records})
     print("Records and distinct pairs", len(records), len(pairs), flush=True)
-    verifier = Verifier(timeout=20)
+    if args.timeout <= 0:
+        raise ValueError("Expected a positive timeout")
+    verifier = Verifier(timeout=args.timeout)
 
     def verify(pair):
         name, proof = pair
@@ -79,6 +87,7 @@ def main():
     ]
     report = dict(
         phase=args.phase,
+        timeout_seconds=args.timeout,
         index=args.index,
         shards=args.shards,
         records=len(records),

@@ -45,3 +45,19 @@ The [configuration](../configs/study.json) fixes the checkpoint, generation limi
 ## Secondary response-budget check
 
 Early base-model generations frequently reached the primary 160-token limit. A second evaluation was added after observing that behaviour. All methods use their existing step-64 weights, the same test examples and draw schedule, and a 384-token cap. The base is evaluated with the adapter disabled. This post hoc diagnostic checks sensitivity to answer length. The 160-token comparison remains primary.
+
+## Additional controls and compute
+
+The [frequency control](../study/frequency.py) counts exact training scripts separately for each family and breaks ties lexicographically. Given a test statement's family, it tries the four most frequent distinct scripts in rank order, without using the target's reference proof. Lean accepted the first ranked script on 4 of 128 statements and at least one of the first four on 22 of 128. For this deterministic control, the two metric columns in [the breakdown](../results/breakdown.csv) mean top-one and top-four coverage. Language model Pass@1 averages all four stochastic draws.
+
+The overlap analysis uses an exact string comparison of the supplied reference against all training references. Among 56 shared-script targets, SFT reached 95.24% Pass@4 at 160 tokens. Among 72 other targets it reached 79.63%. The two groups differ in family composition and difficulty. These figures cannot isolate the causal effect of script overlap.
+
+Each of the nine primary jobs occupied one L40S. Their recorded elapsed times totalled 4.105 GPU-hours, including model loading, training, checkpoint writes, verification waits and evaluation. SFT jobs also include the frozen baseline. The three seeds together contributed 47,151 SFT reference tokens, 859,859 PPO rollout tokens and 864,825 GRPO rollout tokens, excluding prompts and counting each completion once before optimisation. Every batch had two optimiser steps, giving 128 optimiser steps per run across 64 batches. The 384-token check used separate compute.
+
+## Table guide
+
+- [Protocol](../results/protocol.json) contains the model revision, data hashes, hardware, verifier hash and shared configuration.
+- [Scores](../results/scores.csv) contains one row per method, seed and evaluation split. The split names are `validation` and `test` for the primary budget and `extended` for the longer test.
+- [Attempts](../results/attempts.csv) contains the verdict, token count and sampling coordinates for every evaluation attempt. Sample indices start at zero. The public file omits generated text. Four standalone [examples](../examples) include tactic bodies.
+- [Training](../results/training.csv) records step, token count, loss, gradient norm and, for RL, mean reward and sampled log ratio. The loss is the second pass over that batch. The three objectives have different scales.
+- [Breakdown](../results/breakdown.csv) reports averages over all seeds for each family, exact reference overlap group and the full test split. Rows for the frequency control use [these Lean outcomes](../results/frequency.csv).

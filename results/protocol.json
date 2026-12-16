@@ -1,0 +1,44 @@
+{
+  "group_size": 4,
+  "batch_prompts": 8,
+  "eval_draws": 4,
+  "lean": "Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+  "dataset": {
+    "lean": "Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+    "counts": {
+      "train": 512,
+      "validation": 32,
+      "test": 128
+    },
+    "sha256": {
+      "train": "fb06b0b956ed605e831faa348b1ac29a4ccac5ec18cd69ae3c2d2bd5dcc95fa3",
+      "validation": "e6a50ab2ccdd92657345a6a3be106b2c49f87678f981c206a5f9491ddf851f82",
+      "test": "8c6124a82968ce17c15a5e08899cf066b010d3927e9d80979cbf632c88f66729"
+    },
+    "source_sha256": "c83a54b586c50353996e3b050ea37c54199c4846e4bf559127600e7f07248949"
+  },
+  "resolved_revision": "a8d9e14432b2e8dd9df2a4d4e70f1ba9bc8d9b7b",
+  "device": "NVIDIA L40S",
+  "torch": "2.8.0+cu128",
+  "world_size": 1,
+  "verifier_sha256": "c121eea3e9cfdbad73dc767c932cbf904d2c45f0472aacd177702ac61f1fdb18",
+  "config": {
+    "model": "deepseek-ai/DeepSeek-Prover-V2-7B",
+    "revision": "a8d9e14432b2e8dd9df2a4d4e70f1ba9bc8d9b7b",
+    "lora_rank": 16,
+    "max_prompt": 512,
+    "max_new": 160,
+    "temperature": 0.9,
+    "rollouts_per_rank": 4,
+    "updates": 64,
+    "epochs": 2,
+    "learning_rate": 1e-05,
+    "value_learning_rate": 0.0001,
+    "clip": 0.2,
+    "value_weight": 0.5,
+    "kl": 0.02,
+    "gae_lambda": 0.98,
+    "max_grad_norm": 1.0,
+    "save_every": 16
+  }
+}

@@ -14,6 +14,7 @@ cd "$SLURM_SUBMIT_DIR"
 if [[ -f cluster-env.sh ]]; then source ./cluster-env.sh; else source .venv/bin/activate; fi
 printf "import Std\n#check True\n" | lean --stdin
 phase=${PHASE:-primary}
-opts=()
+opts=(--timeout "${REPLAY_TIMEOUT:-20}")
 if [[ $phase == primary ]]; then opts+=(--training); fi
-python -m study.replay --phase "$phase" --workers 6 --shards 8 --index "$SLURM_ARRAY_TASK_ID"     --out "results/replay/$phase-$SLURM_ARRAY_TASK_ID.json" "${opts[@]}"
+python -m study.replay --phase "$phase" --workers 6 --shards 8 --index "$SLURM_ARRAY_TASK_ID" \
+    --out "results/replay/$phase-$SLURM_ARRAY_TASK_ID.json" "${opts[@]}"
