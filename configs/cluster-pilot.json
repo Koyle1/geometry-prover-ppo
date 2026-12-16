@@ -1,0 +1,20 @@
+{
+  "model": "deepseek-ai/DeepSeek-Prover-V2-7B",
+  "revision": "a8d9e14432b2e8dd9df2a4d4e70f1ba9bc8d9b7b",
+  "seed": 41,
+  "lora_rank": 16,
+  "max_prompt": 1024,
+  "max_new": 384,
+  "temperature": 0.9,
+  "rollouts_per_rank": 4,
+  "updates": 3,
+  "epochs": 2,
+  "learning_rate": 1e-05,
+  "value_learning_rate": 0.0001,
+  "clip": 0.2,
+  "value_weight": 0.5,
+  "kl": 0.02,
+  "gae_lambda": 0.98,
+  "max_grad_norm": 1.0,
+  "save_every": 3
+}

@@ -1,0 +1,19 @@
+{"id":"push_identity","split":"train","context":"tangent","statement":"(v : Tangent M R) : push id v = v","proof":"rfl"}
+{"id":"velocity_eval","split":"train","context":"tangent","statement":"(D : (R → R) → R) (c : R → M) (φ : M → R) : velocity D c φ = D (φ ∘ c)","proof":"rfl"}
+{"id":"push_left_inverse","split":"train","context":"tangent","statement":"(f : M → N) (g : N → M) (h : Function.LeftInverse g f) (v : Tangent M R) : push g (push f v) = v","proof":"funext φ\nchange v (fun x => φ (g (f x))) = v φ\nsimp only [show ∀ x, g (f x) = x from h]"}
+{"id":"pull_identity","split":"train","context":"forms","statement":"(g : Tensor V R) : pull id g = g","proof":"rfl"}
+{"id":"pull_symmetric","split":"train","context":"forms","statement":"(L : U → V) (g : Tensor V R) (h : SymmetricTensor g) : SymmetricTensor (pull L g)","proof":"intro u v\nexact h (L u) (L v)"}
+{"id":"pull_composition","split":"train","context":"forms","statement":"(L : U → V) (K : V → W) (g : Tensor W R) : pull L (pull K g) = pull (K ∘ L) g","proof":"rfl"}
+{"id":"parallel_eval","split":"train","context":"connection","statement":"(D : V → V → V) (z : V) (h : ParallelField D z) (x : V) : D x z = 0","proof":"exact h x"}
+{"id":"torsion_vanishes","split":"train","context":"connection","statement":"(D b : V → V → V) (h : TorsionFree D b) (sub_self : ∀ x : V, x - x = 0) (x y : V) : torsion D b x y = 0","proof":"unfold torsion\nrw [h x y, sub_self]"}
+{"id":"curvature_diagonal","split":"train","context":"connection","statement":"(D b : V → V → V) (hb : ∀ x, b x x = 0) (hd : ∀ z, D 0 z = 0) (hs : ∀ x : V, x - x = 0) (x z : V) : curvature D b x x z = 0","proof":"unfold curvature\nrw [hs, hb, hd, hs]"}
+{"id":"exact_image","split":"train","context":"exterior","statement":"(E : ComplexOfForms A B C) (a : A) : ExactForm E (E.d₀ a)","proof":"exact ⟨a, rfl⟩"}
+{"id":"closed_image","split":"train","context":"exterior","statement":"(E : ComplexOfForms A B C) (a : A) : ClosedForm E (E.d₀ a)","proof":"exact E.squareZero a"}
+{"id":"push_compose","split":"validation","context":"tangent","statement":"(f : M → N) (g : N → P) (v : Tangent M R) : push (g ∘ f) v = push g (push f v)","proof":"rfl"}
+{"id":"pull_diagonal","split":"validation","context":"forms","statement":"[Zero R] (L : U → V) (g : Tensor V R) (h : AlternatingTensor g) (u : U) : pull L g u u = 0","proof":"exact h (L u)"}
+{"id":"torsion_zero_bracket","split":"validation","context":"connection","statement":"(D b : V → V → V) (h : TorsionFree D b) (x y : V) (hc : b x y = 0) : D x y - D y x = 0","proof":"exact (h x y).trans hc"}
+{"id":"velocity_naturality","split":"test","context":"tangent","statement":"(D : (R → R) → R) (c : R → M) (f : M → N) : velocity D (f ∘ c) = push f (velocity D c)","proof":"rfl"}
+{"id":"symmetry_descends","split":"test","context":"forms","statement":"(L : U → V) (hL : Function.Surjective L) (g : Tensor V R) (h : SymmetricTensor (pull L g)) : SymmetricTensor g","proof":"intro x y\nobtain ⟨u, rfl⟩ := hL x\nobtain ⟨v, rfl⟩ := hL y\nexact h u v"}
+{"id":"parallel_curvature","split":"test","context":"connection","statement":"(D b : V → V → V) (z : V) (hp : ParallelField D z) (hd : ∀ x, D x 0 = 0) (hs : ∀ x : V, x - x = 0) (x y : V) : curvature D b x y z = 0","proof":"unfold curvature\nrw [hp y, hp x, hp (b x y), hd, hd, hs, hs]"}
+{"id":"exact_implies_closed","split":"test","context":"exterior","statement":"(E : ComplexOfForms A B C) (b : B) (h : ExactForm E b) : ClosedForm E b","proof":"obtain ⟨a, rfl⟩ := h\nexact E.squareZero a"}
+{"id":"push_injective","split":"test","context":"tangent","statement":"(f : M → N) (g : N → M) (h : Function.LeftInverse g f) : Function.Injective (push (R := R) f)","proof":"intro v w hvw\nfunext φ\nhave he := congrFun hvw (φ ∘ g)\nchange v (fun x => φ (g (f x))) = w (fun x => φ (g (f x))) at he\nsimpa only [show ∀ x, g (f x) = x from h] using he"}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geometry-prover-ppo"
+version = "0.2.0"
+description = "Comparing SFT, PPO and GRPO on Lean algebraic proof tasks"
+requires-python = ">=3.11"
+dependencies = ["torch==2.8.0", "transformers==4.57.3", "peft==0.18.0", "safetensors>=0.5,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+plots = ["matplotlib>=3.8,<4", "numpy>=1.26,<3"]
+
+[tool.setuptools]
+packages = ["geometry_ppo", "study"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

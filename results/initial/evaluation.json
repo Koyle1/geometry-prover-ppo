@@ -1,0 +1,124 @@
+{
+  "comparisons": {
+    "test": {
+      "official": {
+        "k": 8,
+        "split": "test",
+        "theorems": 5,
+        "gained": [
+          "parallel_curvature"
+        ],
+        "lost": [],
+        "pass_at_1": {
+          "base": 0.3,
+          "tuned": 0.575,
+          "delta_pp": 27.499999999999996
+        },
+        "pass_at_k": {
+          "base": 0.4,
+          "tuned": 0.6,
+          "delta_pp": 19.999999999999996
+        }
+      },
+      "successes": {
+        "base": {
+          "exact_implies_closed": 8,
+          "parallel_curvature": 0,
+          "push_injective": 0,
+          "symmetry_descends": 0,
+          "velocity_naturality": 4
+        },
+        "tuned": {
+          "exact_implies_closed": 8,
+          "parallel_curvature": 7,
+          "push_injective": 0,
+          "symmetry_descends": 0,
+          "velocity_naturality": 8
+        }
+      },
+      "pass_at": {
+        "base": {
+          "1": 0.3,
+          "2": 0.35714285714285715,
+          "4": 0.39714285714285713,
+          "8": 0.4
+        },
+        "tuned": {
+          "1": 0.575,
+          "2": 0.6,
+          "4": 0.6,
+          "8": 0.6
+        }
+      },
+      "unchanged_proofs": 11,
+      "gained_samples": 11,
+      "lost_samples": 0
+    },
+    "validation": {
+      "official": {
+        "k": 8,
+        "split": "validation",
+        "theorems": 3,
+        "gained": [],
+        "lost": [],
+        "pass_at_1": {
+          "base": 0.375,
+          "tuned": 0.5,
+          "delta_pp": 12.5
+        },
+        "pass_at_k": {
+          "base": 1.0,
+          "tuned": 1.0,
+          "delta_pp": 0.0
+        }
+      },
+      "successes": {
+        "base": {
+          "pull_diagonal": 1,
+          "push_compose": 2,
+          "torsion_zero_bracket": 6
+        },
+        "tuned": {
+          "pull_diagonal": 2,
+          "push_compose": 5,
+          "torsion_zero_bracket": 5
+        }
+      },
+      "pass_at": {
+        "base": {
+          "1": 0.375,
+          "2": 0.5595238095238095,
+          "4": 0.7619047619047619,
+          "8": 1.0
+        },
+        "tuned": {
+          "1": 0.5,
+          "2": 0.75,
+          "4": 0.9285714285714286,
+          "8": 1.0
+        }
+      },
+      "unchanged_proofs": 3,
+      "gained_samples": 5,
+      "lost_samples": 2
+    }
+  },
+  "training": {
+    "updates": 100,
+    "tokens": 172554,
+    "mean_reward": 0.822,
+    "rewards_by_ten": [
+      0.615,
+      0.665,
+      0.76,
+      0.8,
+      0.865,
+      0.895,
+      0.915,
+      0.885,
+      0.895,
+      0.925
+    ]
+  },
+  "distinct_replays": 860
+}
