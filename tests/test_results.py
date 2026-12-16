@@ -63,3 +63,9 @@ def test_published_results_recompute(tmp_path):
     assert {
         r["subset"]: int(r["theorems"]) for r in rows if r["subset"].endswith("_script")
     } == {"shared_script": 56, "new_script": 72}
+
+
+def test_replay_matches_public_scores():
+    from study.check_replay import audit
+
+    audit(Path("results"))

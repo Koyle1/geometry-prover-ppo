@@ -4,7 +4,13 @@ Can a 7B language model combine familiar mathematical rules in longer expression
 
 ## Results on 128 held-out theorems
 
-**SFT had the highest proof success rate at 160 generated tokens.** At that limit, PPO improved Pass@4 by 37.76 percentage points over the frozen model. GRPO finished within 0.27 points of PPO. Their ordering changed across seeds, so this study gives little reason to prefer either RL method.
+**The ranking changed with the answer budget.** SFT solved 86.46% of test statements within four attempts at 160 tokens. In a follow-up at 384 tokens, GRPO solved 94.79% and PPO solved 92.19%. SFT still generated much shorter responses, averaging 39 tokens compared with 176 for either RL method.
+
+![Pass@4 and fraction of generations at the length limit at 160 and 384 tokens](figures/budgets.png)
+
+### Primary evaluation at 160 tokens
+
+PPO improved Pass@4 by 37.76 percentage points over the frozen model. GRPO finished within 0.27 points of PPO. Their ordering changed across seeds, so this study gives little reason to prefer either RL method.
 
 | Model | Pass@1 | Pass@4 | Attempts reaching 160 tokens |
 |---|---:|---:|---:|
@@ -17,7 +23,22 @@ Pass@1 estimates the probability of one successful draw from the fraction of all
 
 ![Bars show mean test success at 160 tokens. Dots show the three seed scores.](figures/evaluation.png)
 
-**How much does script reuse explain?** Of 128 test statements, 56 share a reference tactic script with training. On the other 72, SFT solved 79.63% within four attempts, PPO 50.93%, GRPO 50.46% and the base model 21.30%. Trying the four most frequent training scripts for the corresponding family solved 4 of these 72. This split checks exact text overlap. Other scripts can express the same strategy.
+### Follow-up evaluation at 384 tokens
+
+Because 85.22% of base attempts reached the original limit, we repeated the test with a 384-token cap. This post hoc check used the same final weights and draw schedule. Both RL methods gained over 39 percentage points in Pass@4. The base also improved, which makes the matching baseline at each budget important.
+
+| Model | Pass@1 | Pass@4 | Mean generated tokens | Attempts reaching 384 tokens |
+|---|---:|---:|---:|---:|
+| Frozen base | 16.54 ± 0.69% | 36.46 ± 2.74% | 270.2 | 30.01% |
+| SFT | 66.34 ± 1.24% | 86.72 ± 2.07% | 39.3 | 0.00% |
+| PPO | 80.21 ± 4.12% | 92.19 ± 1.35% | 176.2 | 1.95% |
+| GRPO | **82.10 ± 1.08%** | **94.79 ± 1.97%** | 176.0 | 0.72% |
+
+These results describe a trade-off between proof success and generation length on synthetic tasks. The 384-token run reused the test set. Reaching the cap does not by itself establish that an attempt would have succeeded with more tokens.
+
+### How much does script reuse explain?
+
+Of 128 test statements, 56 share a reference tactic script with training. On the other 72 at 160 tokens, SFT solved 79.63% within four attempts, PPO 50.93%, GRPO 50.46% and the base model 21.30%. Trying the four most frequent training scripts for the corresponding family solved 4 of these 72. At 384 tokens on those same 72 targets, GRPO reached 91.20%, PPO 87.96%, SFT 80.09% and the base 43.98%. This split checks exact text overlap. Other scripts can express the same strategy.
 
 [Per-seed scores](results/scores.csv) · [Results by family and proof overlap](results/breakdown.csv) · [Evaluation attempts](results/attempts.csv) · [Verification notes](VERIFICATION.md)
 
@@ -46,7 +67,7 @@ Each method starts from the same pretrained weights. The nine runs pair three me
 
 ### Check the published numbers without a GPU
 
-Run `python -m study.breakdown` from the repository root with Python 3.11 or newer. It uses only the standard library to recompute scores from individual outcomes, check the reported seed statistics and rebuild the family and overlap table. With Matplotlib and NumPy installed, run `python figures/gen_fig_study.py` to regenerate the PNG and PDF figures.
+Run `python -m study.breakdown` from the repository root with Python 3.11 or newer. It uses only the standard library to recompute scores from individual outcomes, check the reported seed statistics and rebuild the family and overlap table. Run `python -m study.check_replay` to reconcile the replay reports with evaluation and training counts. With Matplotlib and NumPy installed, run `python figures/gen_fig_study.py` to regenerate the PNG and PDF figures.
 
 ### Prepare the data and model environment
 

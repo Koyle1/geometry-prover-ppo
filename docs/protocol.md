@@ -52,7 +52,7 @@ The [frequency control](../study/frequency.py) counts exact training scripts sep
 
 The overlap analysis uses an exact string comparison of the supplied reference against all training references. Among 56 shared-script targets, SFT reached 95.24% Pass@4 at 160 tokens. Among 72 other targets it reached 79.63%. The two groups differ in family composition and difficulty. These figures cannot isolate the causal effect of script overlap.
 
-Each of the nine primary jobs occupied one L40S. Their recorded elapsed times totalled 4.105 GPU-hours, including model loading, training, checkpoint writes, verification waits and evaluation. SFT jobs also include the frozen baseline. The three seeds together contributed 47,151 SFT reference tokens, 859,859 PPO rollout tokens and 864,825 GRPO rollout tokens, excluding prompts and counting each completion once before optimisation. Every batch had two optimiser steps, giving 128 optimiser steps per run across 64 batches. The 384-token check used separate compute.
+Each of the nine primary jobs occupied one L40S. Their recorded elapsed times totalled 4.105 GPU-hours, including model loading, training, checkpoint writes, verification waits and evaluation. SFT jobs also include the frozen baseline. The three seeds together contributed 47,151 SFT reference tokens, 859,859 PPO rollout tokens and 864,825 GRPO rollout tokens, excluding prompts and counting each completion once before optimisation. Every batch had two optimiser steps, giving 128 optimiser steps per run across 64 batches. The 384-token check consumed a further 1.345 L40S GPU-hours, giving 5.450 GPU-hours for the two sets of jobs. This excludes CPU-only verification jobs, the earlier A30 run and development work.
 
 ## Table guide
 

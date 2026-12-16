@@ -1,0 +1,14 @@
+{
+  "phase": "primary",
+  "index": 2,
+  "shards": 8,
+  "records": 2405,
+  "distinct": 1027,
+  "include_training": true,
+  "statuses": {
+    "invalid": 1325,
+    "proved": 1007,
+    "rejected": 73
+  },
+  "mismatches": []
+}

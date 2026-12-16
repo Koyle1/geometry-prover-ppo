@@ -1,0 +1,15 @@
+{
+  "phase": "primary",
+  "timeout_seconds": 120,
+  "index": 7,
+  "shards": 8,
+  "records": 2468,
+  "distinct": 1084,
+  "include_training": true,
+  "statuses": {
+    "invalid": 1413,
+    "proved": 1016,
+    "rejected": 39
+  },
+  "mismatches": []
+}

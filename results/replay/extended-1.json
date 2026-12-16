@@ -1,0 +1,14 @@
+{
+  "phase": "extended",
+  "timeout_seconds": 20,
+  "index": 1,
+  "shards": 8,
+  "records": 743,
+  "distinct": 391,
+  "include_training": false,
+  "statuses": {
+    "proved": 423,
+    "invalid": 320
+  },
+  "mismatches": []
+}

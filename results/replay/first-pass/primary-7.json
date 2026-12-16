@@ -1,0 +1,23 @@
+{
+  "phase": "primary",
+  "index": 7,
+  "shards": 8,
+  "records": 2468,
+  "distinct": 1084,
+  "include_training": true,
+  "statuses": {
+    "invalid": 1413,
+    "proved": 1016,
+    "rejected": 39
+  },
+  "mismatches": [
+    {
+      "file": "sft-313/test/attempts.jsonl",
+      "id": "parallel_test_015",
+      "seed": 100385,
+      "position": 29,
+      "observed": "invalid",
+      "replay": "timeout"
+    }
+  ]
+}

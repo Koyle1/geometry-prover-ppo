@@ -1,0 +1,23 @@
+{
+  "phase": "extended",
+  "timeout_seconds": 20,
+  "index": 7,
+  "shards": 8,
+  "records": 786,
+  "distinct": 384,
+  "include_training": false,
+  "statuses": {
+    "proved": 428,
+    "invalid": 358
+  },
+  "mismatches": [
+    {
+      "file": "sft-313/extended/attempts.jsonl",
+      "id": "parallel_test_015",
+      "seed": 100385,
+      "position": 29,
+      "observed": "invalid",
+      "replay": "timeout"
+    }
+  ]
+}
